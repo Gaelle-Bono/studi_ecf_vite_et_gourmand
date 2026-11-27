@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+{% block breadcrumb %}
+    <nav aria-label="breadcrumb" class="mt-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_management_index') }}">Espace de gestion</a>
+            </li>
+
+            {% if menu %}
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_menu_index') }}">Liste des menus</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_menu_show', {id: menu.id}) }}">{{ menu.title }}</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_dish_index_with_menu', {id: menu.id}) }}">Liste des plats</a>
+                </li>
+            {% else %}
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_dish_index') }}">Liste des plats</a>
+                </li>
+            {% endif %}
+
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ dish.title }}
+            </li>
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block title %}{{ dish.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ dish.title }}</h1>
+    <div class="mb-3">
+        <img src="{{ asset('uploads/dishes/' ~ dish.photoPath) }}"
+            alt="{{ dish.title }}"
+            class="dish-photo">
+    </div>
+    
+    <hr>
+
+    <h2>Allergènes</h2>
+
+    {% if dish.allergens is not empty %}
+        <ul>
+            {% for allergen in dish.allergens %}
+                <li>{{ allergen.name }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucun allergène renseigné</p>
+    {% endif %}
+
+    <hr>
+
+    <p>
+        <strong>Statut du plat :</strong>
+        {% if dish.isActive %}
+            Actif
+        {% else %}
+            Inactif
+        {% endif %}
+    </p>
+
+    <hr>
+
+    {% if menu %}
+        <a href="{{ path('app_employee_dish_edit_with_menu', {menu: menu.id, id: dish.id}) }}" class="btn btn-primary">
+            <i class="bi bi-pencil me-2"></i>
+            Modifier
+        </a>
+    {% else %}
+        <a href="{{ path('app_employee_dish_edit', {id: dish.id}) }}" class="btn btn-primary">
+            <i class="bi bi-pencil me-2"></i>
+            Modifier
+        </a>
+    {% endif %}
+{% endblock %}

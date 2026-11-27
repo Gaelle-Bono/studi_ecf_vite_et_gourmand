@@ -42,6 +42,7 @@ class MenuFormType extends AbstractType
             ->add('pricePerPerson', MoneyType::class, [
                 'label' => 'Prix par personne (en €)',
                 'currency' => null,
+                'invalid_message' => 'Veuillez saisir un montant valide',
                 'input' => 'string',
                 'scale' => 2
             ])
@@ -69,7 +70,11 @@ class MenuFormType extends AbstractType
                 'choice_label' => 'title',
                 'label' => 'Entrée',
                 'placeholder' => 'Aucune entrée',
-                'required' => false
+                'required' => false,
+                'query_builder' => function ($repository) {
+                    return $repository->createQueryBuilder('d')
+                        ->andWhere('d.isActive = true');
+                }
             ])
 
             ->add('mainCourse', EntityType::class, [
@@ -78,7 +83,11 @@ class MenuFormType extends AbstractType
                 'label' => 'Plat principal',
                 'placeholder' => 'Choisir un plat principal',
                 'required' => true,
-                'invalid_message' => 'Veuillez choisir un plat principal'
+                'invalid_message' => 'Veuillez choisir un plat principal',
+                'query_builder' => function ($repository) {
+                    return $repository->createQueryBuilder('d')
+                        ->andWhere('d.isActive = true');
+                }
             ])
 
             ->add('dessert', EntityType::class, [
@@ -86,7 +95,11 @@ class MenuFormType extends AbstractType
                 'choice_label' => 'title',
                 'label' => 'Dessert',
                 'placeholder' => 'Aucun dessert',
-                'required' => false
+                'required' => false,
+                'query_builder' => function ($repository) {
+                    return $repository->createQueryBuilder('d')
+                        ->andWhere('d.isActive = true');
+                }
             ])
 
             ->add('diet', EntityType::class, [

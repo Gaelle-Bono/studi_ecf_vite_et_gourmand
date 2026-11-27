@@ -2,7 +2,10 @@
 @import './components/home.css';
 @import './components/menu.css';
 @import './components/order.css';
-@import './components/order_details.css';
+@import './components/dish.css';
+@import './components/breadcrumb.css';
+
+
 
 html {
     overflow-y: scroll;

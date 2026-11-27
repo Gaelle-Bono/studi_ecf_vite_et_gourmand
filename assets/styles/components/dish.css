@@ -1,0 +1,17 @@
+.dish-photo {
+    width: 300px;
+    height: 200px;
+    object-fit: contain;
+}
+
+
+
+
+.dish-photo-input {
+    border: 1px solid #acc9e0;
+    box-shadow: none;
+}
+
+.dish-photo-input::file-selector-button {
+    border-inline-end: 1px solid #acc9e0;
+}

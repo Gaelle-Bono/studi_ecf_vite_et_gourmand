@@ -2,7 +2,7 @@
     {% set menuDishes = [menu.starter, menu.mainCourse, menu.dessert] %}
 
     {% for dish in menuDishes %}
-        {% if dish and dish.photoPath %}
+        {% if dish %}
             <img src="{{ asset('uploads/dishes/' ~ dish.photoPath) }}" alt="{{ dish.title }}">
         {% endif %}
     {% endfor %}

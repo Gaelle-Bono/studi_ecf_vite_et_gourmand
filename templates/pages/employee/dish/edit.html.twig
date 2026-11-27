@@ -1,0 +1,124 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un plat{% endblock %}
+
+{% block breadcrumb %}
+    <nav aria-label="breadcrumb" class="mt-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_management_index') }}">Espace de gestion</a>
+            </li>
+
+            {% if menu %}
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_menu_index') }}">Liste des menus</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_menu_show', {id: menu.id}) }}">{{ menu.title }}</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_dish_index_with_menu', {id: menu.id}) }}">Liste des plats</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_dish_show_with_menu', {menu: menu.id, id: dish.id}) }}">{{ dish.title }}</a>
+                </li>
+            {% else %}
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_dish_index') }}">Liste des plats</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_employee_dish_show', {id: dish.id}) }}">{{ dish.title }}</a>
+                </li>
+            {% endif %}
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Modifier le plat
+            </li>
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-3">Modifier le plat</h1>
+
+    {{ form_start(form, {
+        attr: {
+            novalidate: 'novalidate',
+            'data-controller': 'scroll-to-first-error',
+            'data-turbo': 'false'
+        }
+    }) }}
+
+        {% if form.vars.errors|length > 0 %}
+            <div class="alert alert-danger" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <div>
+                    <strong>Impossible de traiter votre demande</strong><br>
+                    {{ form_errors(form) }}
+                </div>
+            </div>
+        {% endif %}
+
+
+        {{ form_row(form.title) }}
+
+        {# Photo #}
+        <label class="form-label required">Photo du plat</label>
+
+        <div class="bg-light border rounded p-3 mb-3" data-controller="photo-preview">
+
+            <div data-photo-preview-target="container" class="mb-3">
+                <img data-photo-preview-target="preview"
+                    src="{{ asset('uploads/dishes/' ~ dish.photoPath) }}"
+                    alt="Photo du plat"
+                    class="dish-photo">
+            </div>
+
+            {{ form_label(form.photo, 'Modifier la photo (optionnel)') }}
+
+            {{ form_widget(form.photo, {
+                attr: {
+                    'data-photo-preview-target': 'input',
+                    'data-action': 'change->photo-preview#preview'
+                }
+            }) }}
+
+            {{ form_help(form.photo) }}
+
+            {{ form_errors(form.photo) }}
+        </div>
+
+
+        <hr>
+
+        {# Allergens #}
+        {{ form_row(form.allergens) }}
+        
+
+        <div class="d-flex gap-2 mt-3">
+            {% if menu %}
+                <a href="{{ path('app_employee_dish_show_with_menu', {menu: menu.id, id: dish.id}) }}" class="btn btn-secondary">
+                    <i class="bi bi-eye me-2"></i>
+                    Annuler
+                </a>
+            {% else %}
+                <a href="{{ path('app_employee_dish_show', {id: dish.id}) }}" class="btn btn-secondary">
+                    <i class="bi bi-x-circle me-2"></i>
+                    Annuler
+                </a>
+            {% endif %}
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                data-controller="prevent-double-click"
+                data-action="click->prevent-double-click#disable"
+            >
+                <i class="bi bi-floppy me-2"></i>
+                Mettre à jour
+            </button>
+        </div>
+
+    {{ form_end(form) }}
+
+{% endblock %}

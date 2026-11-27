@@ -3,6 +3,8 @@
 namespace App\Repository;
 
 use App\Entity\Menu;
+use App\Entity\Dish;
+
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -66,4 +68,17 @@ class MenuRepository extends ServiceEntityRepository
 
         return $qb->getQuery()->getResult();
     }
+
+
+    public function isDishUsedInActiveMenu(Dish $dish): bool
+    {
+        return $this->createQueryBuilder('m')
+            ->select('COUNT(m.id)')
+            ->andWhere('m.isActive = true')
+            ->andWhere('m.starter = :dish OR m.mainCourse = :dish OR m.dessert = :dish')
+            ->setParameter('dish', $dish)
+            ->getQuery()
+            ->getSingleScalarResult() > 0;
+    }
+
 }

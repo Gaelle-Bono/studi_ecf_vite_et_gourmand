@@ -7,7 +7,7 @@
     "repositoryId": null,
     "repositoryName": null,
     "createdAt": "2026-08-08T12:55:05.347Z",
-    "updatedAt": "2026-11-20T12:17:02.167Z",
+    "updatedAt": "2026-11-25T12:55:14.146Z",
     "languages": [
       "CSS",
       "JSON",
@@ -27,140 +27,6 @@
         },
         {
           "patternId": "jackson_parse-error"
-        }
-      ]
-    },
-    {
-      "toolId": "markdownlint",
-      "patterns": [
-        {
-          "patternId": "markdownlint_MD001"
-        },
-        {
-          "patternId": "markdownlint_MD003"
-        },
-        {
-          "patternId": "markdownlint_MD004"
-        },
-        {
-          "patternId": "markdownlint_MD005"
-        },
-        {
-          "patternId": "markdownlint_MD007"
-        },
-        {
-          "patternId": "markdownlint_MD010"
-        },
-        {
-          "patternId": "markdownlint_MD011"
-        },
-        {
-          "patternId": "markdownlint_MD012"
-        },
-        {
-          "patternId": "markdownlint_MD014"
-        },
-        {
-          "patternId": "markdownlint_MD018"
-        },
-        {
-          "patternId": "markdownlint_MD019"
-        },
-        {
-          "patternId": "markdownlint_MD020"
-        },
-        {
-          "patternId": "markdownlint_MD021"
-        },
-        {
-          "patternId": "markdownlint_MD022"
-        },
-        {
-          "patternId": "markdownlint_MD023"
-        },
-        {
-          "patternId": "markdownlint_MD024"
-        },
-        {
-          "patternId": "markdownlint_MD025"
-        },
-        {
-          "patternId": "markdownlint_MD026"
-        },
-        {
-          "patternId": "markdownlint_MD027"
-        },
-        {
-          "patternId": "markdownlint_MD028"
-        },
-        {
-          "patternId": "markdownlint_MD029"
-        },
-        {
-          "patternId": "markdownlint_MD030"
-        },
-        {
-          "patternId": "markdownlint_MD032"
-        },
-        {
-          "patternId": "markdownlint_MD033"
-        },
-        {
-          "patternId": "markdownlint_MD034"
-        },
-        {
-          "patternId": "markdownlint_MD035"
-        },
-        {
-          "patternId": "markdownlint_MD036"
-        },
-        {
-          "patternId": "markdownlint_MD037"
-        },
-        {
-          "patternId": "markdownlint_MD038"
-        },
-        {
-          "patternId": "markdownlint_MD039"
-        },
-        {
-          "patternId": "markdownlint_MD042"
-        },
-        {
-          "patternId": "markdownlint_MD044"
-        },
-        {
-          "patternId": "markdownlint_MD045"
-        },
-        {
-          "patternId": "markdownlint_MD046"
-        },
-        {
-          "patternId": "markdownlint_MD048"
-        },
-        {
-          "patternId": "markdownlint_MD049"
-        },
-        {
-          "patternId": "markdownlint_MD050"
-        },
-        {
-          "patternId": "markdownlint_MD051"
-        },
-        {
-          "patternId": "markdownlint_MD052"
-        },
-        {
-          "patternId": "markdownlint_MD053"
-        },
-        {
-          "patternId": "markdownlint_MD054"
-        },
-        {
-          "patternId": "markdownlint_MD055"
-        },
-        {
-          "patternId": "markdownlint_MD056"
         }
       ]
     },
@@ -382,91 +248,19 @@
       "toolId": "Stylelint",
       "patterns": [
         {
-          "patternId": "Stylelint_alpha-value-notation"
-        },
-        {
-          "patternId": "Stylelint_at-rule-allowed-list"
-        },
-        {
           "patternId": "Stylelint_at-rule-disallowed-list"
-        },
-        {
-          "patternId": "Stylelint_at-rule-empty-line-before"
-        },
-        {
-          "patternId": "Stylelint_at-rule-no-vendor-prefix"
         },
         {
           "patternId": "Stylelint_at-rule-property-required-list"
         },
         {
-          "patternId": "Stylelint_color-function-notation"
-        },
-        {
-          "patternId": "Stylelint_color-hex-alpha"
-        },
-        {
-          "patternId": "Stylelint_color-hex-length"
-        },
-        {
-          "patternId": "Stylelint_color-named"
-        },
-        {
-          "patternId": "Stylelint_color-no-hex"
-        },
-        {
-          "patternId": "Stylelint_comment-empty-line-before"
-        },
-        {
-          "patternId": "Stylelint_comment-pattern"
-        },
-        {
-          "patternId": "Stylelint_comment-whitespace-inside"
-        },
-        {
           "patternId": "Stylelint_comment-word-disallowed-list"
-        },
-        {
-          "patternId": "Stylelint_custom-media-pattern"
-        },
-        {
-          "patternId": "Stylelint_custom-property-empty-line-before"
-        },
-        {
-          "patternId": "Stylelint_custom-property-pattern"
-        },
-        {
-          "patternId": "Stylelint_declaration-block-no-redundant-longhand-properties"
-        },
-        {
-          "patternId": "Stylelint_declaration-block-single-line-max-declarations"
-        },
-        {
-          "patternId": "Stylelint_declaration-empty-line-before"
         },
         {
           "patternId": "Stylelint_declaration-no-important"
         },
         {
-          "patternId": "Stylelint_declaration-property-max-values"
-        },
-        {
-          "patternId": "Stylelint_declaration-property-unit-allowed-list"
-        },
-        {
-          "patternId": "Stylelint_declaration-property-unit-disallowed-list"
-        },
-        {
-          "patternId": "Stylelint_declaration-property-value-allowed-list"
-        },
-        {
           "patternId": "Stylelint_declaration-property-value-disallowed-list"
-        },
-        {
-          "patternId": "Stylelint_font-family-name-quotes"
-        },
-        {
-          "patternId": "Stylelint_font-weight-notation"
         },
         {
           "patternId": "Stylelint_function-allowed-list"
@@ -475,13 +269,7 @@
           "patternId": "Stylelint_function-disallowed-list"
         },
         {
-          "patternId": "Stylelint_function-name-case"
-        },
-        {
           "patternId": "Stylelint_function-url-no-scheme-relative"
-        },
-        {
-          "patternId": "Stylelint_function-url-quotes"
         },
         {
           "patternId": "Stylelint_function-url-scheme-allowed-list"
@@ -490,94 +278,22 @@
           "patternId": "Stylelint_function-url-scheme-disallowed-list"
         },
         {
-          "patternId": "Stylelint_hue-degree-notation"
-        },
-        {
-          "patternId": "Stylelint_import-notation"
-        },
-        {
-          "patternId": "Stylelint_keyframe-selector-notation"
-        },
-        {
-          "patternId": "Stylelint_keyframes-name-pattern"
-        },
-        {
-          "patternId": "Stylelint_length-zero-no-unit"
-        },
-        {
-          "patternId": "Stylelint_max-nesting-depth"
-        },
-        {
           "patternId": "Stylelint_media-feature-name-allowed-list"
         },
         {
           "patternId": "Stylelint_media-feature-name-disallowed-list"
         },
         {
-          "patternId": "Stylelint_media-feature-name-no-vendor-prefix"
-        },
-        {
-          "patternId": "Stylelint_media-feature-name-unit-allowed-list"
-        },
-        {
           "patternId": "Stylelint_media-feature-name-value-allowed-list"
-        },
-        {
-          "patternId": "Stylelint_media-feature-range-notation"
-        },
-        {
-          "patternId": "Stylelint_number-max-precision"
-        },
-        {
-          "patternId": "Stylelint_property-allowed-list"
         },
         {
           "patternId": "Stylelint_property-disallowed-list"
         },
         {
-          "patternId": "Stylelint_property-no-vendor-prefix"
-        },
-        {
-          "patternId": "Stylelint_rule-empty-line-before"
-        },
-        {
-          "patternId": "Stylelint_rule-selector-property-disallowed-list"
-        },
-        {
           "patternId": "Stylelint_selector-attribute-name-disallowed-list"
         },
         {
-          "patternId": "Stylelint_selector-attribute-operator-allowed-list"
-        },
-        {
-          "patternId": "Stylelint_selector-attribute-operator-disallowed-list"
-        },
-        {
-          "patternId": "Stylelint_selector-attribute-quotes"
-        },
-        {
-          "patternId": "Stylelint_selector-class-pattern"
-        },
-        {
-          "patternId": "Stylelint_selector-combinator-allowed-list"
-        },
-        {
-          "patternId": "Stylelint_selector-combinator-disallowed-list"
-        },
-        {
           "patternId": "Stylelint_selector-disallowed-list"
-        },
-        {
-          "patternId": "Stylelint_selector-id-pattern"
-        },
-        {
-          "patternId": "Stylelint_selector-max-attribute"
-        },
-        {
-          "patternId": "Stylelint_selector-max-class"
-        },
-        {
-          "patternId": "Stylelint_selector-max-combinators"
         },
         {
           "patternId": "Stylelint_selector-max-compound-selectors"
@@ -586,28 +302,13 @@
           "patternId": "Stylelint_selector-max-id"
         },
         {
-          "patternId": "Stylelint_selector-max-pseudo-class"
-        },
-        {
           "patternId": "Stylelint_selector-max-specificity"
-        },
-        {
-          "patternId": "Stylelint_selector-max-type"
         },
         {
           "patternId": "Stylelint_selector-max-universal"
         },
         {
-          "patternId": "Stylelint_selector-nested-pattern"
-        },
-        {
-          "patternId": "Stylelint_selector-no-qualifying-type"
-        },
-        {
           "patternId": "Stylelint_selector-not-notation"
-        },
-        {
-          "patternId": "Stylelint_selector-no-vendor-prefix"
         },
         {
           "patternId": "Stylelint_selector-pseudo-class-allowed-list"
@@ -619,31 +320,13 @@
           "patternId": "Stylelint_selector-pseudo-element-allowed-list"
         },
         {
-          "patternId": "Stylelint_selector-pseudo-element-colon-notation"
-        },
-        {
           "patternId": "Stylelint_selector-pseudo-element-disallowed-list"
-        },
-        {
-          "patternId": "Stylelint_selector-type-case"
-        },
-        {
-          "patternId": "Stylelint_shorthand-property-no-redundant-values"
         },
         {
           "patternId": "Stylelint_time-min-milliseconds"
         },
         {
           "patternId": "Stylelint_unit-allowed-list"
-        },
-        {
-          "patternId": "Stylelint_unit-disallowed-list"
-        },
-        {
-          "patternId": "Stylelint_value-keyword-case"
-        },
-        {
-          "patternId": "Stylelint_value-no-vendor-prefix"
         }
       ]
     },
@@ -675,9 +358,6 @@
           "patternId": "spectral_asyncapi-3-headers-schema-type-object"
         },
         {
-          "patternId": "spectral_asyncapi-3-operation-description"
-        },
-        {
           "patternId": "spectral_asyncapi-3-operation-security"
         },
         {
@@ -688,9 +368,6 @@
         },
         {
           "patternId": "spectral_asyncapi-3-server-no-trailing-slash"
-        },
-        {
-          "patternId": "spectral_asyncapi-3-tags"
         },
         {
           "patternId": "spectral_asyncapi-3-tags-uniqueness"
@@ -720,9 +397,6 @@
           "patternId": "spectral_asyncapi-info-contact-properties"
         },
         {
-          "patternId": "spectral_asyncapi-info-description"
-        },
-        {
           "patternId": "spectral_asyncapi-info-license"
         },
         {
@@ -733,9 +407,6 @@
         },
         {
           "patternId": "spectral_asyncapi-message-messageId-uniqueness"
-        },
-        {
-          "patternId": "spectral_asyncapi-operation-description"
         },
         {
           "patternId": "spectral_asyncapi-operation-operationId"
@@ -783,9 +454,6 @@
           "patternId": "spectral_asyncapi-server-variables"
         },
         {
-          "patternId": "spectral_asyncapi-tags"
-        },
-        {
           "patternId": "spectral_asyncapi-tags-uniqueness"
         },
         {
@@ -799,9 +467,6 @@
         },
         {
           "patternId": "spectral_info-contact"
-        },
-        {
-          "patternId": "spectral_info-description"
         },
         {
           "patternId": "spectral_no-eval-in-markdown"
@@ -886,9 +551,6 @@
         },
         {
           "patternId": "spectral_openapi-tags-uniqueness"
-        },
-        {
-          "patternId": "spectral_operation-description"
         },
         {
           "patternId": "spectral_operation-operationId"
@@ -989,9 +651,6 @@
           "patternId": "ESLint9_no-duplicate-case"
         },
         {
-          "patternId": "ESLint9_no-empty"
-        },
-        {
           "patternId": "ESLint9_no-empty-character-class"
         },
         {
@@ -1002,9 +661,6 @@
         },
         {
           "patternId": "ESLint9_no-ex-assign"
-        },
-        {
-          "patternId": "ESLint9_no-extra-boolean-cast"
         },
         {
           "patternId": "ESLint9_no-fallthrough"
@@ -1466,12 +1122,6 @@
           "patternId": "PMD7_category_ecmascript_bestpractices_UseBaseWithParseInt"
         },
         {
-          "patternId": "PMD7_category_ecmascript_codestyle_AssignmentInOperand"
-        },
-        {
-          "patternId": "PMD7_category_ecmascript_codestyle_UnnecessaryBlock"
-        },
-        {
           "patternId": "PMD7_category_ecmascript_errorprone_EqualComparison"
         },
         {
@@ -1484,9 +1134,6 @@
           "patternId": "PMD7_category_xml_errorprone_MistypedCDATASection"
         },
         {
-          "patternId": "PMD7_category_xsl_codestyle_UseConcatOnce"
-        },
-        {
           "patternId": "PMD7_category_xsl_performance_AvoidAxisNavigation"
         }
       ]
@@ -1495,22 +1142,7 @@
       "toolId": "PHPCS",
       "patterns": [
         {
-          "patternId": "PHPCS_Generic_Arrays_DisallowLongArraySyntax"
-        },
-        {
           "patternId": "PHPCS_Generic_Commenting_Todo"
-        },
-        {
-          "patternId": "PHPCS_Generic_ControlStructures_DisallowYodaConditions"
-        },
-        {
-          "patternId": "PHPCS_Generic_ControlStructures_InlineControlStructure"
-        },
-        {
-          "patternId": "PHPCS_Generic_Formatting_DisallowMultipleStatements"
-        },
-        {
-          "patternId": "PHPCS_Generic_Formatting_SpaceAfterCast"
         },
         {
           "patternId": "PHPCS_Generic_NamingConventions_ConstructorName"
@@ -1519,169 +1151,22 @@
           "patternId": "PHPCS_Generic_PHP_DeprecatedFunctions"
         },
         {
-          "patternId": "PHPCS_Generic_PHP_LowerCaseKeyword"
-        },
-        {
-          "patternId": "PHPCS_Generic_Strings_UnnecessaryStringConcat"
-        },
-        {
-          "patternId": "PHPCS_Generic_WhiteSpace_IncrementDecrementSpacing"
-        },
-        {
-          "patternId": "PHPCS_PEAR_Classes_ClassDeclaration"
-        },
-        {
-          "patternId": "PHPCS_PEAR_Commenting_FunctionComment"
-        },
-        {
-          "patternId": "PHPCS_PEAR_ControlStructures_ControlSignature"
-        },
-        {
-          "patternId": "PHPCS_PEAR_ControlStructures_MultiLineCondition"
-        },
-        {
           "patternId": "PHPCS_PEAR_Files_IncludingFile"
-        },
-        {
-          "patternId": "PHPCS_PEAR_Formatting_MultiLineAssignment"
-        },
-        {
-          "patternId": "PHPCS_PEAR_Functions_FunctionCallSignature"
-        },
-        {
-          "patternId": "PHPCS_PEAR_Functions_FunctionDeclaration"
         },
         {
           "patternId": "PHPCS_PEAR_Functions_ValidDefaultValue"
         },
         {
-          "patternId": "PHPCS_PEAR_NamingConventions_ValidClassName"
-        },
-        {
-          "patternId": "PHPCS_PEAR_WhiteSpace_ObjectOperatorIndent"
-        },
-        {
-          "patternId": "PHPCS_PEAR_WhiteSpace_ScopeClosingBrace"
-        },
-        {
-          "patternId": "PHPCS_PEAR_WhiteSpace_ScopeIndent"
-        },
-        {
-          "patternId": "PHPCS_PSR12_Files_OpenTag"
-        },
-        {
-          "patternId": "PHPCS_PSR2_Classes_PropertyDeclaration"
-        },
-        {
-          "patternId": "PHPCS_PSR2_Files_EndFileNewline"
-        },
-        {
-          "patternId": "PHPCS_PSR2_Methods_MethodDeclaration"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Arrays_ArrayBracketSpacing"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Arrays_ArrayDeclaration"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Commenting_BlockComment"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Commenting_ClosingDeclarationComment"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Commenting_DocCommentAlignment"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Commenting_EmptyCatchComment"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Commenting_InlineComment"
-        },
-        {
           "patternId": "PHPCS_Squiz_Commenting_LongConditionClosingComment"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Commenting_PostStatementComment"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Commenting_VariableComment"
-        },
-        {
-          "patternId": "PHPCS_Squiz_ControlStructures_ControlSignature"
-        },
-        {
-          "patternId": "PHPCS_Squiz_ControlStructures_ElseIfDeclaration"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Formatting_OperatorBracket"
-        },
-        {
-          "patternId": "PHPCS_Squiz_Functions_FunctionDeclarationArgumentSpacing"
         },
         {
           "patternId": "PHPCS_Squiz_Operators_ComparisonOperatorUsage"
         },
         {
-          "patternId": "PHPCS_Squiz_PHP_DisallowInlineIf"
-        },
-        {
           "patternId": "PHPCS_Squiz_Scope_MethodScope"
         },
         {
-          "patternId": "PHPCS_Squiz_Strings_ConcatenationSpacing"
-        },
-        {
-          "patternId": "PHPCS_Squiz_WhiteSpace_ControlStructureSpacing"
-        },
-        {
-          "patternId": "PHPCS_Squiz_WhiteSpace_FunctionClosingBraceSpace"
-        },
-        {
-          "patternId": "PHPCS_Squiz_WhiteSpace_FunctionSpacing"
-        },
-        {
-          "patternId": "PHPCS_Squiz_WhiteSpace_MemberVarSpacing"
-        },
-        {
-          "patternId": "PHPCS_Squiz_WhiteSpace_OperatorSpacing"
-        },
-        {
-          "patternId": "PHPCS_Squiz_WhiteSpace_SuperfluousWhitespace"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Arrays_MultiLineArrayComma"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Classes_MultipleClassesOneFile"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Classes_PropertyDeclaration"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Commenting_Annotations"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Commenting_ClassComment"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Commenting_FunctionComment"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Commenting_License"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Commenting_TypeHinting"
-        },
-        {
           "patternId": "PHPCS_Symfony_ControlStructure_IdenticalComparison"
-        },
-        {
-          "patternId": "PHPCS_Symfony_ControlStructure_UnaryOperators"
-        },
-        {
-          "patternId": "PHPCS_Symfony_ControlStructure_YodaConditions"
         },
         {
           "patternId": "PHPCS_Symfony_Errors_ExceptionMessage"
@@ -1690,52 +1175,13 @@
           "patternId": "PHPCS_Symfony_Errors_UserDeprecated"
         },
         {
-          "patternId": "PHPCS_Symfony_Files_AlphanumericFilename"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Formatting_BlankLineBeforeReturn"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Formatting_ReturnOrThrow"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Functions_Arguments"
-        },
-        {
           "patternId": "PHPCS_Symfony_Functions_ReturnType"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Functions_ScopeOrder"
-        },
-        {
-          "patternId": "PHPCS_Symfony_NamingConventions_ValidClassName"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Objects_ObjectInstantiation"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Whitespace_AssignmentSpacing"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Whitespace_BinaryOperatorSpacing"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Whitespace_CommaSpacing"
-        },
-        {
-          "patternId": "PHPCS_Symfony_Whitespace_DiscourageFitzinator"
-        },
-        {
-          "patternId": "PHPCS_Zend_Files_ClosingTag"
         }
       ]
     },
     {
       "toolId": "phpmd",
       "patterns": [
-        {
-          "patternId": "rulesets-cleancode.xml-ElseExpression"
-        },
         {
           "patternId": "rulesets-cleancode.xml-StaticAccess"
         },
@@ -1797,21 +1243,6 @@
           "patternId": "rulesets-design.xml-NumberOfChildren"
         },
         {
-          "patternId": "rulesets-naming.xml-BooleanGetMethodName"
-        },
-        {
-          "patternId": "rulesets-naming.xml-ConstantNamingConventions"
-        },
-        {
-          "patternId": "rulesets-naming.xml-LongClassName"
-        },
-        {
-          "patternId": "rulesets-naming.xml-LongVariable"
-        },
-        {
-          "patternId": "rulesets-naming.xml-ShortClassName"
-        },
-        {
           "patternId": "rulesets-naming.xml-ShortMethodName"
         },
         {
@@ -1828,86 +1259,6 @@
         },
         {
           "patternId": "rulesets-unusedcode.xml-UnusedPrivateMethod"
-        }
-      ]
-    },
-    {
-      "toolId": "PHPCSFIXER",
-      "patterns": [
-        {
-          "patternId": "PHPCSFIXER_binary_operator_spaces"
-        },
-        {
-          "patternId": "PHPCSFIXER_blank_line_after_opening_tag"
-        },
-        {
-          "patternId": "PHPCSFIXER_blank_line_between_import_groups"
-        },
-        {
-          "patternId": "PHPCSFIXER_blank_lines_before_namespace"
-        },
-        {
-          "patternId": "PHPCSFIXER_braces_position"
-        },
-        {
-          "patternId": "PHPCSFIXER_class_definition"
-        },
-        {
-          "patternId": "PHPCSFIXER_compact_nullable_type_declaration"
-        },
-        {
-          "patternId": "PHPCSFIXER_declare_equal_normalize"
-        },
-        {
-          "patternId": "PHPCSFIXER_lowercase_cast"
-        },
-        {
-          "patternId": "PHPCSFIXER_lowercase_static_reference"
-        },
-        {
-          "patternId": "PHPCSFIXER_modifier_keywords"
-        },
-        {
-          "patternId": "PHPCSFIXER_new_with_parentheses"
-        },
-        {
-          "patternId": "PHPCSFIXER_no_blank_lines_after_class_opening"
-        },
-        {
-          "patternId": "PHPCSFIXER_no_extra_blank_lines"
-        },
-        {
-          "patternId": "PHPCSFIXER_no_leading_import_slash"
-        },
-        {
-          "patternId": "PHPCSFIXER_no_whitespace_in_blank_line"
-        },
-        {
-          "patternId": "PHPCSFIXER_ordered_class_elements"
-        },
-        {
-          "patternId": "PHPCSFIXER_ordered_imports"
-        },
-        {
-          "patternId": "PHPCSFIXER_return_type_declaration"
-        },
-        {
-          "patternId": "PHPCSFIXER_short_scalar_cast"
-        },
-        {
-          "patternId": "PHPCSFIXER_single_import_per_statement"
-        },
-        {
-          "patternId": "PHPCSFIXER_single_space_around_construct"
-        },
-        {
-          "patternId": "PHPCSFIXER_single_trait_insert_per_statement"
-        },
-        {
-          "patternId": "PHPCSFIXER_ternary_operator_spaces"
-        },
-        {
-          "patternId": "PHPCSFIXER_unary_operator_spaces"
         }
       ]
     }

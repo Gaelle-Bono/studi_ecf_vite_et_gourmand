@@ -60,7 +60,7 @@ class DeliveryRouteService
         $apiKey = $this->openRouteApiKey;
 
         $response = $this->httpClient->request('POST',
-            'https://api.openrouteservice.org/v2/directions/driving-car',
+            'https://api.heigit.org/openrouteservice/v2/directions/driving-car',
             [
                 'headers' => [
                     'Authorization' => $apiKey,
@@ -77,9 +77,7 @@ class DeliveryRouteService
 
         $data = json_decode($response->getContent(false), true);
 
-        dump($response->getContent(false));
-
-
+       
         $distance = $data['routes'][0]['summary']['distance'] ?? null;
 
         if ($distance === null) {

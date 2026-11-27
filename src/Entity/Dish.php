@@ -17,16 +17,21 @@ class Dish
     #[ORM\Column]
     private ?int $id = null;
 
+    #[ORM\Column]
+    private bool $isActive = true;
+
+
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank(message: "Le nom du plat est obligatoire")]
     #[Assert\Length(
         max: 100,
         maxMessage: "Le nom du plat ne peut pas dépasser {{ limit }} caractères"
     )]
-    private string $title;
+    private ?string $title = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $photoPath = null;
+
+    #[ORM\Column(length: 255)]
+    private string $photoPath = '';
 
     /**
      * @var Collection<int, Allergen>
@@ -44,25 +49,36 @@ class Dish
         return $this->id;
     }
 
-    public function getTitle(): string
+    public function isActive(): bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(bool $isActive): static
+    {
+        $this->isActive = $isActive;
+
+        return $this;
+    }
+
+    public function getTitle(): ?string
     {
         return $this->title;
     }
 
-    public function setTitle(string $title): static
+    public function setTitle(?string $title): static
     {
         $this->title = $title;
 
         return $this;
     }
 
-
-    public function getPhotoPath(): ?string
+    public function getPhotoPath(): string
     {
         return $this->photoPath;
     }
 
-    public function setPhotoPath(?string $photoPath): static
+    public function setPhotoPath(string $photoPath): static
     {
         $this->photoPath = $photoPath;
 

@@ -354,6 +354,7 @@ export default class extends Controller {
             };
         }
 
+
         const conditionsError = this.validateConditions();
 
         if (conditionsError) {
