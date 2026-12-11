@@ -18,7 +18,7 @@ class OpeningHours
     private int $dayOfWeek;
 
     #[ORM\Column(type: 'boolean')]
-    private bool $isClosed = false;
+    private bool $isOpen = true;
 
     #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
     private ?\DateTimeInterface $morningStart = null;
@@ -49,14 +49,14 @@ class OpeningHours
         return $this;
     }
 
-    public function isClosed(): bool
+    public function isOpen(): bool
     {
-        return $this->isClosed;
+        return $this->isOpen;
     }
 
-    public function setIsClosed(bool $isClosed): static
+    public function setIsOpen(bool $isOpen): static
     {
-        $this->isClosed = $isClosed;
+        $this->isOpen = $isOpen;
 
         return $this;
     }

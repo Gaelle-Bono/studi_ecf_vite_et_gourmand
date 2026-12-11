@@ -33,13 +33,22 @@
     
     <h2>Détails de la prestation</h2>
 
-    {{ form_row(form.serviceDate, {
-        attr: {
-            'data-order-form-target': 'serviceDate',
-            'data-error-message': "La date de prestation souhaitée est obligatoire",
-            'data-action': 'change->order-form#onDateChange'
-        }
-    }) }}
+    <div class="mb-3">
+        {{ form_row(form.serviceDate, {
+            row_attr: {
+                class: 'mb-0'
+            },
+            attr: {
+                'data-order-form-target': 'serviceDate',
+                'data-error-message': "La date de prestation souhaitée est obligatoire",
+                'data-action': 'change->order-form#onDateChange'
+            }
+        }) }}
+
+        <div class="form-text mt-1 d-none"
+            data-order-form-target="exceptionInfo">
+        </div>
+    </div>
 
     <div data-order-form-target="timeBlock">
         {{ form_row(form.requestedTime, {

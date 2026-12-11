@@ -7,10 +7,10 @@
                 <a href="{{ path('app_management_index') }}">Espace de gestion</a>
             </li>
             <li class="breadcrumb-item">
-                <a href="{{ path('app_employee_menu_index') }}">Liste des menus</a>
+                <a href="{{ path('app_management_menu_index') }}">Liste des menus</a>
             </li>
             <li class="breadcrumb-item">
-                <a href="{{ path('app_employee_menu_show', {id: menu.id}) }}">{{ menu.title }}</a>
+                <a href="{{ path('app_management_menu_show', {id: menu.id}) }}">{{ menu.title }}</a>
             </li>
             <li class="breadcrumb-item active" aria-current="page">
                 Modifier le menu
@@ -27,8 +27,9 @@
     {{ form_start(form, {
         attr: {
             novalidate: 'novalidate',
-            'data-controller': 'scroll-to-first-error',
-            'data-turbo': 'false'
+            'data-turbo': 'false',
+            'data-controller': 'scroll-to-first-error prevent-double-click',
+            'data-action': 'ssubmit->prevent-double-click#disable'
         }
     }) }}
 
@@ -104,19 +105,16 @@
 
         <hr>
 
-        <a href="{{ path('app_employee_menu_show', {id: menu.id}) }}" class="btn btn-secondary mt-3">
+        <a href="{{ path('app_management_menu_show', {id: menu.id}) }}" class="btn btn-secondary mt-3">
             <i class="bi bi-x-circle me-2"></i>
             Annuler
         </a>
 
         <button
             type="submit"
-            class="btn btn-primary mt-3"
-            data-controller="prevent-double-click"
-            data-action="click->prevent-double-click#disable"
-        >
+            class="btn btn-primary mt-3">
             <i class="bi bi-floppy me-2"></i>
-            Mettre à jour
+            Enregistrer les modifications
         </button>
 
     {{ form_end(form) }}

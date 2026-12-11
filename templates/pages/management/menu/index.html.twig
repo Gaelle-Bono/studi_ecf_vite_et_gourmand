@@ -31,10 +31,14 @@
                 {% endif %}
             </p>
             <div class="d-flex gap-2">
-                <form method="post" action="{{ path('app_employee_menu_toggle_active', {id: menu.id}) }}">
+                <form method="post" 
+                    action="{{ path('app_management_menu_toggle_active', {id: menu.id}) }}"
+                    data-controller="prevent-double-click"
+                    data-action="submit->prevent-double-click#disable"> 
                     <input type="hidden" name="_token" value="{{ csrf_token('toggle-menu-' ~ menu.id) }}">
 
-                    <button type="submit" class="btn btn-secondary">
+                    <button type="submit" 
+                        class="btn btn-secondary">
                         {% if menu.isActive %}
                             <i class="bi bi-toggle-off me-2"></i>
                             Désactiver
@@ -45,12 +49,12 @@
                     </button>
                 </form>
 
-                <a href="{{ path('app_employee_menu_show', {id: menu.id}) }}" class="btn btn-secondary">
+                <a href="{{ path('app_management_menu_show', {id: menu.id}) }}" class="btn btn-secondary">
                     <i class="bi bi-eye me-2"></i>
                     Détails
                 </a>
 
-                <a href="{{ path('app_employee_menu_edit', {id: menu.id}) }}" class="btn btn-primary">
+                <a href="{{ path('app_management_menu_edit', {id: menu.id}) }}" class="btn btn-primary">
                     <i class="bi bi-pencil me-2"></i>
                     Modifier
                 </a>

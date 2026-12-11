@@ -25,4 +25,26 @@ class OpeningHoursExceptionRepository extends ServiceEntityRepository
             ->getQuery()
             ->getOneOrNullResult();
     }
+
+    public function findAllOrderedByDate(): array
+    {
+        return $this->createQueryBuilder('e')
+            ->orderBy('e.date', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findUpcomingExceptions(): array
+    {
+        $tomorrow = new \DateTimeImmutable('tomorrow');
+
+        return $this->createQueryBuilder('e')
+            ->andWhere('e.date >= :tomorrow')
+            ->setParameter('tomorrow', $tomorrow, Types::DATE_IMMUTABLE)
+            ->orderBy('e.date', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+
 }

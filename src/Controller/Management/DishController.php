@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Management;
 
 use App\Entity\Dish;
 use App\Entity\Menu;
@@ -24,11 +24,11 @@ use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 
 #[Route('/management/dish')]
 
-class EmployeeDishController extends AbstractController
+class DishController extends AbstractController
 {
 
-    #[Route('', name: 'app_employee_dish_index', methods: ['GET'])]
-    #[Route('/menu/{id}', name: 'app_employee_dish_index_with_menu', methods: ['GET'])]
+    #[Route('', name: 'app_management_dish_index', methods: ['GET'])]
+    #[Route('/menu/{id}', name: 'app_management_dish_index_with_menu', methods: ['GET'])]
     public function index(?Menu $menu, DishRepository $dishRepository): Response {
         if ($menu) {
             $dishes = $dishRepository->findDishesByMenu($menu);
@@ -36,24 +36,24 @@ class EmployeeDishController extends AbstractController
             $dishes = $dishRepository->findAllDishes();
         }
 
-        return $this->render('pages/employee/dish/index.html.twig', [
+        return $this->render('pages/management/dish/index.html.twig', [
             'dishes' => $dishes,
             'menu' => $menu
         ]);
     }
 
-    #[Route('/{id}', name: 'app_employee_dish_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    #[Route('/menu/{menu}/dish/{id}', name: 'app_employee_dish_show_with_menu', requirements: ['menu' => '\d+', 'id' => '\d+'], methods: ['GET'])]
+    #[Route('/{id}', name: 'app_management_dish_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[Route('/menu/{menu}/dish/{id}', name: 'app_management_dish_show_with_menu', requirements: ['menu' => '\d+', 'id' => '\d+'], methods: ['GET'])]
     public function show(Dish $dish, ?Menu $menu = null): Response
     {
-        return $this->render('pages/employee/dish/show.html.twig', [
+        return $this->render('pages/management/dish/show.html.twig', [
             'dish' => $dish,
             'menu' => $menu
         ]);
     }
 
 
-    #[Route('/{id}/toggle-active', name: 'app_employee_dish_toggle_active', methods: ['POST'])]
+    #[Route('/{id}/toggle-active', name: 'app_management_dish_toggle_active', methods: ['POST'])]
     public function toggleActive(Dish $dish, Request $request, EntityManagerInterface $em,  MenuRepository $menuRepository): Response
     {
         if (!$this->isCsrfTokenValid('toggle-dish-' . $dish->getId(), $request->request->get('_token'))) {
@@ -64,7 +64,7 @@ class EmployeeDishController extends AbstractController
         if ($dish->isActive() && $menuRepository->isDishUsedInActiveMenu($dish)) {
             $this->addFlash('warning', 'Impossible de désactiver le plat "' . $dish->getTitle() . '"  car il est utilisé dans un ou plusieurs menus actifs');
             
-            return $this->redirectToRoute('app_employee_dish_index');
+            return $this->redirectToRoute('app_management_dish_index');
         }
 
         $dish->setIsActive(!$dish->isActive());
@@ -77,13 +77,13 @@ class EmployeeDishController extends AbstractController
             $this->addFlash('success', 'Le plat "' . $dish->getTitle() . '" a bien été désactivé');
         }
 
-        return $this->redirectToRoute('app_employee_dish_index');
+        return $this->redirectToRoute('app_management_dish_index');
     }
 
     
 
-    #[Route('/{id}/edit', name: 'app_employee_dish_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    #[Route('/menu/{menu}/dish/{id}/edit', name: 'app_employee_dish_edit_with_menu', requirements: ['menu' => '\d+', 'id' => '\d+'], methods: ['GET', 'POST'])]
+    #[Route('/{id}/edit', name: 'app_management_dish_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    #[Route('/menu/{menu}/dish/{id}/edit', name: 'app_management_dish_edit_with_menu', requirements: ['menu' => '\d+', 'id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(#[MapEntity(id: 'id')] Dish $dish, Request $request, EntityManagerInterface $em, #[MapEntity(id: 'menu')] ?Menu $menu = null): Response 
     {
         $form = $this->createForm(DishFormType::class, $dish);
@@ -107,21 +107,21 @@ class EmployeeDishController extends AbstractController
 
             $em->flush();
 
-            $this->addFlash('success', 'Le plat "' . $dish->getTitle() . '" a bien été modifié');
+            $this->addFlash('success', 'Le plat "' . $dish->getTitle() . '" a bien été enregistré');
 
             if ($menu) {
-                return $this->redirectToRoute('app_employee_dish_show_with_menu', [
+                return $this->redirectToRoute('app_management_dish_show_with_menu', [
                     'menu' => $menu->getId(),
                     'id' => $dish->getId()
                 ]);
             }
 
-            return $this->redirectToRoute('app_employee_dish_show', [
+            return $this->redirectToRoute('app_management_dish_show', [
                 'id' => $dish->getId()
             ]);
         }
 
-        return $this->render('pages/employee/dish/edit.html.twig', [
+        return $this->render('pages/management/dish/edit.html.twig', [
             'dish' => $dish,
             'form' => $form,
             'menu' => $menu

@@ -8,7 +8,9 @@
     {{ form_start(profileForm, {
         attr: {
             novalidate: 'novalidate',
-            'data-turbo': 'false'
+            'data-turbo': 'false',
+            'data-controller': 'prevent-double-click',
+            'data-action': 'submit->prevent-double-click#disable'
         }
     }) }}
 
@@ -30,11 +32,9 @@
         <button
             type="submit"
             class="btn btn-primary mt-3"
-            data-controller="prevent-double-click"
-            data-action="click->prevent-double-click#disable"
         >
             <i class="bi bi-floppy me-2"></i>
-            Mettre à jour
+            Enregistrer les modifications
         </button>
 
     {{ form_end(profileForm) }}

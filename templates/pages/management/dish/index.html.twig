@@ -11,10 +11,10 @@
 
             {% if menu %}
                 <li class="breadcrumb-item">
-                    <a href="{{ path('app_employee_menu_index') }}">Liste des menus</a>
+                    <a href="{{ path('app_management_menu_index') }}">Liste des menus</a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="{{ path('app_employee_menu_show', {id: menu.id}) }}">{{ menu.title }}</a>
+                    <a href="{{ path('app_management_menu_show', {id: menu.id}) }}">{{ menu.title }}</a>
                 </li>
             {% endif %}
 
@@ -42,10 +42,16 @@
             </p>
 
             <div class="d-flex gap-2">
-                <form method="post" action="{{ path('app_employee_dish_toggle_active', {id: dish.id}) }}">
+                
+                <form method="post"
+                    action="{{ path('app_management_dish_toggle_active', {id: dish.id}) }}"
+                    data-controller="prevent-double-click"
+                    data-action="submit->prevent-double-click#disable">
+
                     <input type="hidden" name="_token" value="{{ csrf_token('toggle-dish-' ~ dish.id) }}">
 
-                    <button type="submit" class="btn btn-secondary">
+                    <button type="submit" 
+                        class="btn btn-secondary">
                         {% if dish.isActive %}
                             <i class="bi bi-toggle-off me-2"></i>
                             Désactiver
@@ -57,22 +63,22 @@
                 </form>
 
                 {% if menu %}
-                    <a href="{{ path('app_employee_dish_show_with_menu', {menu: menu.id, id: dish.id}) }}" class="btn btn-secondary">
+                    <a href="{{ path('app_management_dish_show_with_menu', {menu: menu.id, id: dish.id}) }}" class="btn btn-secondary">
                         <i class="bi bi-eye me-2"></i>
                         Détails
                     </a>
 
-                    <a href="{{ path('app_employee_dish_edit_with_menu', {menu: menu.id, id: dish.id}) }}" class="btn btn-primary">
+                    <a href="{{ path('app_management_dish_edit_with_menu', {menu: menu.id, id: dish.id}) }}" class="btn btn-primary">
                         <i class="bi bi-pencil me-2"></i>
                         Modifier
                     </a>
 
                 {% else %}
-                    <a href="{{ path('app_employee_dish_show', {id: dish.id}) }}" class="btn btn-secondary">
+                    <a href="{{ path('app_management_dish_show', {id: dish.id}) }}" class="btn btn-secondary">
                         <i class="bi bi-eye me-2"></i>
                         Détails
                     </a>
-                    <a href="{{ path('app_employee_dish_edit', {id: dish.id}) }}" class="btn btn-primary">
+                    <a href="{{ path('app_management_dish_edit', {id: dish.id}) }}" class="btn btn-primary">
                         <i class="bi bi-pencil me-2"></i>
                         Modifier
                     </a>

@@ -1,5 +1,9 @@
 import { Controller } from '@hotwired/stimulus';
 
+const EXCEPTION_CLOSED_TITLE = "Fermeture exceptionnelle";
+const EXCEPTION_OPEN_TITLE = "Horaires exceptionnels";
+
+
 export default class extends Controller {
 
     menuLoading = false;
@@ -22,6 +26,7 @@ export default class extends Controller {
         'serviceDate',
         'timeBlock',
         'requestedTime',
+        'exceptionInfo',
         'availabilityInfo',
         'address',
         'addressComplement',
@@ -543,7 +548,7 @@ export default class extends Controller {
 
             if (!response.ok || !data.success) {
 
-                if (data.isClosed) {
+                if (!data.isOpen) {
                     this.isCompanyClosed = true;
                     this.availabilityInfoTarget.textContent = data.message;
                     return;
@@ -618,6 +623,8 @@ export default class extends Controller {
         
         this.setLoadingState(true, [this.continueButtonStep1Target]);
 
+        this.exceptionInfoTarget.textContent = "";
+        this.exceptionInfoTarget.classList.add("d-none");
         this.availabilityInfoTarget.textContent = 'Recherche des créneaux disponibles...';
         
         try {
@@ -631,18 +638,27 @@ export default class extends Controller {
             });
 
             const data = await response.json();
-            
+
+            if (data.reason) {
+                let title = "";
+               if (!data.isOpen) {
+                    title = EXCEPTION_CLOSED_TITLE;
+                } else {
+                    title = EXCEPTION_OPEN_TITLE;
+                }
+                this.exceptionInfoTarget.textContent = title + " : " + data.reason;
+                this.exceptionInfoTarget.classList.remove("d-none");
+            }
+
             if (!response.ok || !data.success) {
 
-                if (data.isClosed) {
+                if (!data.isOpen) {
                     this.isCompanyClosed = true;
                     this.availabilityInfoTarget.textContent = "";
-
                     this.showErrors([{
                         element: this.serviceDateTarget,
                         message: data.message
                     }]);
-
                     return;
                 }
 

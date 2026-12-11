@@ -10,7 +10,14 @@
 
     <p><strong>Menu commandé :</strong> {{ order.menu.title }}</p> 
 
-    {{ form_start(form) }}
+    {{ form_start(form, {
+        attr: {
+            novalidate: 'novalidate',
+            'data-turbo': 'false',
+            'data-controller': 'prevent-double-click',
+            'data-action': 'submit->prevent-double-click#disable'
+        }
+    }) }}
 
         {{ form_row(form.rating) }}
 

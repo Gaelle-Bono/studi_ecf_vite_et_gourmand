@@ -9,7 +9,7 @@
                 <a href="{{ path('app_management_index') }}">Espace de gestion</a>
             </li>
             <li class="breadcrumb-item">
-                <a href="{{ path('app_employee_menu_index') }}">Liste des menus</a>
+                <a href="{{ path('app_management_menu_index') }}">Liste des menus</a>
             </li>
             <li class="breadcrumb-item active" aria-current="page">
                 {{ menu.title }}
@@ -43,7 +43,7 @@
         dessertAllergens: null
     } %}
 
-    <a href="{{ path('app_employee_dish_index_with_menu', {id: menu.id}) }}" class="btn btn-secondary">
+    <a href="{{ path('app_management_dish_index_with_menu', {id: menu.id}) }}" class="btn btn-secondary">
         <i class="bi bi-pencil me-2"></i>
         Gérer les plats de ce menu
     </a>
@@ -109,7 +109,7 @@
     <hr>
 
     
-    <a href="{{ path('app_employee_menu_edit', {id: menu.id}) }}" class="btn btn-primary">
+    <a href="{{ path('app_management_menu_edit', {id: menu.id}) }}" class="btn btn-primary">
         <i class="bi bi-pencil me-2"></i>
         Modifier le menu
     </a>

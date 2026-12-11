@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Management;
 
 use App\Entity\Menu;
 
@@ -24,28 +24,28 @@ use Symfony\Component\Routing\Attribute\Route;
 
     #[Route('/management/menu')]
 
-    class EmployeeMenuController extends AbstractController
+    class MenuController extends AbstractController
     {
 
-    #[Route('', name: 'app_employee_menu_index', methods: ['GET'])]
+    #[Route('', name: 'app_management_menu_index', methods: ['GET'])]
     public function index(MenuRepository $menuRepository): Response
     {
-        return $this->render('pages/employee/menu/index.html.twig', [
+        return $this->render('pages/management/menu/index.html.twig', [
             'menus' => $menuRepository->findAllMenus()
         ]);
     }
 
-    #[Route('/{id}', name: 'app_employee_menu_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[Route('/{id}', name: 'app_management_menu_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(Menu $menu, StockMenuService $stockMenuService): Response
     {
-        return $this->render('pages/employee/menu/show.html.twig', [
+        return $this->render('pages/management/menu/show.html.twig', [
             'menu' => $menu,
             'stockAlert' => $stockMenuService->getStockAlert($menu),
         ]);
     }
 
 
-    #[Route('/{id}/toggle-active', name: 'app_employee_menu_toggle_active', methods: ['POST'])]
+    #[Route('/{id}/toggle-active', name: 'app_management_menu_toggle_active', methods: ['POST'])]
     public function toggleActive(Menu $menu, Request $request, EntityManagerInterface $em): Response
     {
         if (!$this->isCsrfTokenValid('toggle-menu-' . $menu->getId(), $request->request->get('_token'))) {
@@ -62,12 +62,12 @@ use Symfony\Component\Routing\Attribute\Route;
             $this->addFlash('success', 'Le menu "' . $menu->getTitle() . '" a bien été désactivé');
         }
 
-        return $this->redirectToRoute('app_employee_menu_index');
+        return $this->redirectToRoute('app_management_menu_index');
     }
 
     
 
-    #[Route('/{id}/edit', name: 'app_employee_menu_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id}/edit', name: 'app_management_menu_edit', methods: ['GET', 'POST'])]
     public function edit(Menu $menu, Request $request, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(MenuFormType::class, $menu);
@@ -105,14 +105,14 @@ use Symfony\Component\Routing\Attribute\Route;
 
             $entityManager->flush();
 
-            $this->addFlash('success', 'Le menu "' . $menu->getTitle() . '" a bien été modifié');
+            $this->addFlash('success', 'Le menu "' . $menu->getTitle() . '" a bien été enregistré');
 
-            return $this->redirectToRoute('app_employee_menu_show', [
+            return $this->redirectToRoute('app_management_menu_show', [
                 'id' => $menu->getId()
             ]);
         }
 
-        return $this->render('pages/employee/menu/edit.html.twig', [
+        return $this->render('pages/management/menu/edit.html.twig', [
             'menu' => $menu,
             'form' => $form
         ]);

@@ -11,23 +11,23 @@
 
             {% if menu %}
                 <li class="breadcrumb-item">
-                    <a href="{{ path('app_employee_menu_index') }}">Liste des menus</a>
+                    <a href="{{ path('app_management_menu_index') }}">Liste des menus</a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="{{ path('app_employee_menu_show', {id: menu.id}) }}">{{ menu.title }}</a>
+                    <a href="{{ path('app_management_menu_show', {id: menu.id}) }}">{{ menu.title }}</a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="{{ path('app_employee_dish_index_with_menu', {id: menu.id}) }}">Liste des plats</a>
+                    <a href="{{ path('app_management_dish_index_with_menu', {id: menu.id}) }}">Liste des plats</a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="{{ path('app_employee_dish_show_with_menu', {menu: menu.id, id: dish.id}) }}">{{ dish.title }}</a>
+                    <a href="{{ path('app_management_dish_show_with_menu', {menu: menu.id, id: dish.id}) }}">{{ dish.title }}</a>
                 </li>
             {% else %}
                 <li class="breadcrumb-item">
-                    <a href="{{ path('app_employee_dish_index') }}">Liste des plats</a>
+                    <a href="{{ path('app_management_dish_index') }}">Liste des plats</a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="{{ path('app_employee_dish_show', {id: dish.id}) }}">{{ dish.title }}</a>
+                    <a href="{{ path('app_management_dish_show', {id: dish.id}) }}">{{ dish.title }}</a>
                 </li>
             {% endif %}
 
@@ -44,8 +44,9 @@
     {{ form_start(form, {
         attr: {
             novalidate: 'novalidate',
-            'data-controller': 'scroll-to-first-error',
-            'data-turbo': 'false'
+            'data-turbo': 'false',
+            'data-controller': 'scroll-to-first-error prevent-double-click',
+            'data-action': 'ssubmit->prevent-double-click#disable'
         }
     }) }}
 
@@ -97,12 +98,12 @@
 
         <div class="d-flex gap-2 mt-3">
             {% if menu %}
-                <a href="{{ path('app_employee_dish_show_with_menu', {menu: menu.id, id: dish.id}) }}" class="btn btn-secondary">
-                    <i class="bi bi-eye me-2"></i>
+                <a href="{{ path('app_management_dish_show_with_menu', {menu: menu.id, id: dish.id}) }}" class="btn btn-secondary">
+                    <i class="bi bi-x-circle me-2"></i>
                     Annuler
                 </a>
             {% else %}
-                <a href="{{ path('app_employee_dish_show', {id: dish.id}) }}" class="btn btn-secondary">
+                <a href="{{ path('app_management_dish_show', {id: dish.id}) }}" class="btn btn-secondary">
                     <i class="bi bi-x-circle me-2"></i>
                     Annuler
                 </a>
@@ -110,12 +111,9 @@
 
             <button
                 type="submit"
-                class="btn btn-primary"
-                data-controller="prevent-double-click"
-                data-action="click->prevent-double-click#disable"
-            >
+                class="btn btn-primary">
                 <i class="bi bi-floppy me-2"></i>
-                Mettre à jour
+                Enregistrer les modifications
             </button>
         </div>
 

@@ -28,9 +28,7 @@
                         <div class="navbar-nav">
                             <a class="nav-link" href="{{ path('app_home') }}">Page d'accueil</a>
                             <a class="nav-link" href="{{ path('app_menu_index') }}">Liste des menus</a>
-                            <a class="nav-link" href="{{ path('app_order_new') }}" 
-                                data-controller="prevent-double-click"
-                                data-action="click->prevent-double-click#disable">Commander
+                            <a class="nav-link" href="{{ path('app_order_new') }}">Commander
                             </a>
                             <a class="nav-link" href="{{ path('app_contact') }}">Contact</a>
 
@@ -85,9 +83,12 @@
     
         <main>
             <div class="container">
-                {% include 'partials/_flash.html.twig' %}
 
                 {% block breadcrumb %}
+                {% endblock %}
+
+                {% block flashes %}
+                    {% include 'partials/_flash.html.twig' %}
                 {% endblock %}
                 
                 {% block body %}
@@ -108,10 +109,10 @@
                 {% for day in openingHours %}
                     <p class="mb-1">
                         <strong>{{ day.day }}</strong> :
-                        {% if day.isClosed %}
-                            Fermé
-                        {% else %}
+                        {% if day.isOpen %}
                             {{ day.hours }}
+                        {% else %}
+                            Fermé
                         {% endif %}
                     </p>
                 {% endfor %}

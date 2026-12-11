@@ -16,5 +16,18 @@ class OpeningHoursRepository extends ServiceEntityRepository
         parent::__construct($registry, OpeningHours::class);
     }
 
+    public function findAllOrderedByDay(): array
+    {
+        return $this->findBy([], ['dayOfWeek' => 'ASC']);
+    }
+
+    public function findAllOrderedByDayAsArray(): array
+    {
+        return $this->createQueryBuilder('o')
+            ->orderBy('o.dayOfWeek', 'ASC')
+            ->getQuery()
+            ->getArrayResult();
+    }
+
 
 }

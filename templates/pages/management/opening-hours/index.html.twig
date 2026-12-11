@@ -1,0 +1,171 @@
+{% extends 'base.html.twig' %}
+
+{% block flashes %}
+    {% include 'partials/_flash.html.twig' with {
+        flashTypes: ['success']
+    } %}
+{% endblock %}
+
+
+{% block breadcrumb %}
+    <nav aria-label="breadcrumb" class="mt-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_management_index') }}">Espace de gestion</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                Horaires d'ouverture
+            </li>
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block title %}Gestion des horaires{% endblock %}
+
+{% block body %}
+    
+    <h1>Gestion des horaires</h1>
+
+    <h2>Horaires habituels</h2>
+
+    <table class="table table-bordered align-middle opening-hours-table opening-hours-show-table">
+        <thead>
+            <tr>
+                <th>Jour</th>
+                <th>Ouvert</th>
+                <th>Matin</th>
+                <th>Soir</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for hours in openingHours %}
+                <tr>
+                    <th>{{ daysOfWeek[hours.dayOfWeek] }}</th>
+                    <td>
+                        {{ hours.isOpen ? 'Oui' : 'Non' }}
+                    </td>
+                    <td>
+                        {% if hours.isOpen %}
+                            {% if hours.morningStart and hours.morningEnd %}
+                                {{ hours.morningStart|date('H:i') }} - {{ hours.morningEnd|date('H:i') }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if hours.isOpen %}
+                            {% if hours.eveningStart and hours.eveningEnd %}
+                                {{ hours.eveningStart|date('H:i') }} - {{ hours.eveningEnd|date('H:i') }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_management_opening_hours_edit') }}" 
+            class="btn btn-primary mb-3">
+            <i class="bi bi-pencil me-2"></i>
+        Modifier les horaires
+    </a>
+
+
+    <hr>
+
+    {% set highlightedExceptionId = app.flashes('exception_highlight')|first %}
+
+    <div id="exceptional-opening-hours">
+        {% include 'partials/_flash.html.twig' with {
+            flashTypes: ['exception_success']
+        } %}
+
+        <h2>Horaires exceptionnels</h2>
+
+        <table class="table table-bordered align-middle opening-hours-table opening-hours-show-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Situation</th>
+                    <th>Matin</th>
+                    <th>Soir</th>
+                    <th>Motif</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for exception in exceptions %}
+                    <tr{% if highlightedExceptionId == exception.id %} class="highlighted-row"{% endif %}>
+                        <th>{{ exception.date|date('d/m/Y') }}</th>
+                        <td class="exception-type">
+                            {% if exception.isOpen %}
+                                Horaires exceptionnels
+                            {% else %}
+                                Fermeture exceptionnelle
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if exception.isOpen and exception.morningStart and exception.morningEnd %}
+                                {{ exception.morningStart|date('H:i') }} - {{ exception.morningEnd|date('H:i') }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if exception.isOpen and exception.eveningStart and exception.eveningEnd %}
+                                {{ exception.eveningStart|date('H:i') }} - {{ exception.eveningEnd|date('H:i') }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td class="reason">{{ exception.reason ?? '—' }}</td>
+                        <td class="text-nowrap">
+                            <div class="d-flex align-items-center justify-content-center gap-2">
+                                <a href="{{ path('app_management_opening_hours_exception_edit', {id: exception.id}) }}"
+                                class="btn btn-sm btn-action-sm btn-primary"
+                                title="Modifier"
+                                aria-label="Modifier cette exception">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                <form method="post"
+                                    action="{{ path('app_management_opening_hours_exception_delete', {id: exception.id}) }}"
+                                    onsubmit="return confirm('Voulez-vous vraiment supprimer cette exception ?')"
+                                    data-turbo="false"
+                                    data-controller="prevent-double-click"
+                                    data-action="submit->prevent-double-click#disable">
+                                    
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ exception.id) }}">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-action-sm btn-danger"
+                                            title="Supprimer"
+                                            aria-label="Supprimer cette exception">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">Aucune exception à venir</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{{ path('app_management_opening_hours_exception_new') }}" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-circle me-1"></i>
+        Ajouter une exception
+    </a>
+
+{% endblock %}

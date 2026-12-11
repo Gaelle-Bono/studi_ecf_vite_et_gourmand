@@ -14,7 +14,9 @@
 {{ form_start(form, {
     attr: {
         novalidate: 'novalidate',
-        'data-turbo': 'false'
+        'data-turbo': 'false',
+        'data-controller': 'prevent-double-click',
+        'data-action': 'submit->prevent-double-click#disable'
     }
 }) }}
 
@@ -28,10 +30,7 @@
     
     {{ form_row(form.email) }}
 
-    <button type="submit" class="btn btn-primary" 
-        data-controller="prevent-double-click"
-        data-action="click->prevent-double-click#disable"
-    >
+    <button type="submit" class="btn btn-primary">
         <i class="bi bi-send me-2"></i> 
         Envoyer
     </button>

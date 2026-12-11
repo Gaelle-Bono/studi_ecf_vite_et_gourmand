@@ -3,7 +3,8 @@
 @import './components/menu.css';
 @import './components/order.css';
 @import './components/dish.css';
-@import './components/breadcrumb.css';
+@import './components/management/breadcrumb.css';
+@import './components/management/opening-hours.css';
 
 
 
@@ -33,4 +34,5 @@ label.required::after {
 input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear {
     display: none;
 }
+
 

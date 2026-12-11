@@ -60,7 +60,7 @@ class UserController extends AbstractController
 
             $this->addFlash(
                 'success',
-                'Vos informations personnelles ont bien été modifiées'
+                'Vos informations personnelles ont bien été enregistrées'
             );
 
             return $this->redirectToRoute('app_user_profile');

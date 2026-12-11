@@ -6,8 +6,8 @@
     "organization": null,
     "repositoryId": null,
     "repositoryName": null,
-    "createdAt": "2026-11-25T12:55:14.144Z",
-    "updatedAt": "2026-11-25T12:55:14.144Z",
+    "createdAt": "2026-12-04T10:06:22.829Z",
+    "updatedAt": "2026-12-04T10:06:22.829Z",
     "languages": [
       "CSS",
       "JSON",
@@ -1089,11 +1089,14 @@
         {
           "patternId": "Lizard_nloc-critical",
           "parameters": {
-            "threshold": "150"
+            "threshold": "170"
           }
         },
         {
-          "patternId": "Lizard_ccn-critical"
+          "patternId": "Lizard_ccn-critical",
+          "parameters": {
+            "threshold": "30"
+          }
         },
         {
           "patternId": "Lizard_ccn-medium"

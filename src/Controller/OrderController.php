@@ -310,13 +310,29 @@ class OrderController extends AbstractController
         $requestedTime = $data['requestedTime'];
         $numberOfPeople = (int) $data['people'];
     
+
+        $timeSlotChanged = true;
+
+        if ($order) {
+            $oldServiceDate = $order->getRequestedDeliveryAt()->format('Y-m-d');
+            $oldRequestedTime = $order->getRequestedDeliveryAt()->format('H:i');
+
+            if (
+                $serviceDate->format('Y-m-d') === $oldServiceDate
+                && substr($requestedTime, 0, 5) === $oldRequestedTime
+            ) {
+                $timeSlotChanged = false;
+            }
+        }
+
         $errors = $this->orderValidationService->validate(
             $menu,
             $numberOfPeople,
             $serviceDate,
             $requestedTime,
             $currentNumberOfPeople,
-            $order
+            $order,
+            $timeSlotChanged
         );
 
         if ($errors) {
@@ -457,20 +473,25 @@ class OrderController extends AbstractController
             ], 400);
         }
 
-        $openingHoursData = $this->openingHoursService->getOpeningHoursForDate($date);
+       
+        $hoursData = $this->openingHoursService->getOpeningHoursForDate($date);
 
-        if ($openingHoursData['isClosed']) {
+        if (!$hoursData['isOpen']) {
             return $this->json([
                 'success' => false,
-                'isClosed' => true,
-                'message' => $openingHoursData['message']
+                'isOpen' => false,
+                'message' => $hoursData['message'],
+                'reason' => $hoursData['reason']
             ], 400);
         }
 
         return $this->json([
             'success' => true,
-            'openingHoursText' => $openingHoursData['openingHoursText']
+            'isOpen' => true,
+            'openingHoursText' => $hoursData['openingHoursText'],
+            'reason' => $hoursData['reason']
         ]);
+
     }
 
     #[Route('/{id}', name: 'app_order_show',  requirements: ['id' => '\d+'], methods: ['GET'])]
@@ -570,6 +591,8 @@ class OrderController extends AbstractController
         $form->get('requestedTime')->setData($order->getRequestedDeliveryAt()->format('H:i:s'));
 
         $oldNumberOfPeople = $order->getNumberOfPeople();
+        $oldServiceDate = $order->getRequestedDeliveryAt()->format('Y-m-d');
+        $oldRequestedTime = $order->getRequestedDeliveryAt()->format('H:i');
 
         $form->handleRequest($request);
 
@@ -582,10 +605,19 @@ class OrderController extends AbstractController
             $numberOfPeople = $order->getNumberOfPeople();
             $currentNumberOfPeople = $oldNumberOfPeople;
 
-
+            
             $serviceDate = $form->get('serviceDate')->getData();
             $requestedTime = $form->get('requestedTime')->getData();
+            
+            $timeSlotChanged = false;
 
+            if ($serviceDate->format('Y-m-d') !== $oldServiceDate) {
+                $timeSlotChanged = true;
+            }
+
+            if (substr($requestedTime, 0, 5) !== $oldRequestedTime) {
+                $timeSlotChanged = true;
+            }
      
             // Validation
             $errors = $this->orderValidationService->validate(
@@ -594,7 +626,8 @@ class OrderController extends AbstractController
                 $serviceDate,
                 $requestedTime,
                 $currentNumberOfPeople, 
-                $order
+                $order,
+                $timeSlotChanged
             );
 
             foreach ($errors as $error) {

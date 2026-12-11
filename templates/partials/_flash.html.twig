@@ -1,12 +1,25 @@
-{% for label, messages in app.flashes %}
-    {% for message in messages %}
-        {% if label == 'error' %}
-            {% set alertType = 'danger' %}
-        {% else %}
-            {% set alertType = label %}
-        {% endif %}
-        <div class="alert alert-{{ alertType }}">
-            {{ message|nl2br }}
-        </div>
+{% if flashTypes is defined %}
+    {% for label in flashTypes %}
+        {% for message in app.flashes(label) %}
+            {% set alertType = 'success' %}
+            {% if label == 'error' %}
+                {% set alertType = 'danger' %}
+            {% endif %}
+            <div class="alert alert-{{ alertType }}">
+                {{ message|nl2br }}
+            </div>
+        {% endfor %}
     {% endfor %}
-{% endfor %}
+{% else %}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            {% set alertType = label %}
+            {% if label == 'error' %}
+                {% set alertType = 'danger' %}
+            {% endif %}
+            <div class="alert alert-{{ alertType }}">
+                {{ message|nl2br }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+{% endif %}

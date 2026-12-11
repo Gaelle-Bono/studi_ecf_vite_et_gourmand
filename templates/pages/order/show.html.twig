@@ -20,10 +20,13 @@
         <div class="d-flex gap-2 mt-3">
             <form method="post"
                 action="{{ path('app_order_cancel', {id: order.id}) }}"
-                onsubmit="return confirm('Confirmez-vous l’annulation de cette commande ?');">
+                onsubmit="return confirm('Confirmez-vous l’annulation de cette commande ?');"
+                data-controller="prevent-double-click"
+                data-action="submit->prevent-double-click#disable">
                 <input type="hidden" name="_token" value="{{ csrf_token('cancel' ~ order.id) }}">
 
-                <button type="submit" class="btn btn-danger"><i class="bi bi-x-circle me-2"></i>
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-x-circle me-2"></i>
                     Annuler la commande
                 </button>
             </form>

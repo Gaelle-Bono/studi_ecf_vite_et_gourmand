@@ -1,0 +1,167 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pageTitle }}{% endblock %}
+
+{% block breadcrumb %}
+    <nav aria-label="breadcrumb" class="mt-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_management_index') }}">Espace de gestion</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_management_opening_hours_index') }}">Horaires d'ouverture</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ pageTitle }}
+            </li>
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-3">{{ pageTitle }}</h1>
+
+    {{ form_start(form, {
+        attr: {
+            id: 'exception-form',
+            novalidate: 'novalidate',
+            'data-turbo': 'false',
+            'data-controller': 'management--opening-hours prevent-double-click',
+            'data-action': 'submit->prevent-double-click#disable'
+        }
+    }) }}
+
+        {{ form_errors(form) }}
+
+        <div class="alert alert-info" role="alert">
+            <strong>Attention :</strong> Si vous souhaitez renseigner une heure, veuillez la saisir entièrement au format HH:MM.
+            <br>Toute heure incomplète sera considérée comme non renseignée. 
+        </div>
+
+        <table class="table table-bordered align-middle opening-hours-table">
+            <thead>
+                <tr>
+                    <th>
+                        {{ form_label(form.date) }}
+                    </th>
+                    <th>Ouvert</th>
+                    <th>Matin</th>
+                    <th>Soir</th>
+                    <th>Motif</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        {{ form_widget(form.date) }}
+                        {{ form_errors(form.date) }}
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            {{ form_widget(form.isOpen, {
+                                attr: {
+                                    'data-management--opening-hours-target': 'open',
+                                    'data-action': 'change->management--opening-hours#toggle'
+                                }
+                            }) }}
+                            {{ form_label(form.isOpen) }}
+                        </div>
+                        <div class="mt-1">
+                            {{ form_errors(form.isOpen) }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            {{ form_widget(form.morningStart, {
+                                attr: {
+                                    'data-management--opening-hours-target': 'timeField'
+                                }
+                            }) }}
+                            <span>-</span>
+                            {{ form_widget(form.morningEnd, {
+                                attr: {
+                                    'data-management--opening-hours-target': 'timeField'
+                                }
+                            }) }}
+                            <button type="button"
+                                class="btn btn-sm btn-secondary"
+                                title="Effacer la plage horaire"
+                                data-action="click->management--opening-hours#clearRange">
+                                <i class="bi bi-eraser"></i>
+                            </button>
+                        </div>
+                        <div class="mt-1">
+                            {{ form_errors(form.morningStart) }}
+                            {{ form_errors(form.morningEnd) }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            {{ form_widget(form.eveningStart, {
+                                attr: {
+                                    'data-management--opening-hours-target': 'timeField'
+                                }
+                            }) }}
+                            <span>-</span>
+                            {{ form_widget(form.eveningEnd, {
+                                attr: {
+                                    'data-management--opening-hours-target': 'timeField'
+                                }
+                            }) }}
+                            <button type="button"
+                                class="btn btn-sm btn-secondary"
+                                title="Effacer la plage horaire"
+                                data-action="click->management--opening-hours#clearRange">
+                                <i class="bi bi-eraser"></i>
+                            </button>
+                        </div>
+                        <div class="mt-1">
+                            {{ form_errors(form.eveningStart) }}
+                            {{ form_errors(form.eveningEnd) }}
+                        </div>
+                    </td>
+                    <td>
+                        {{ form_widget(form.reason) }}
+                        {{ form_errors(form.reason) }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    {{ form_end(form) }}
+
+
+    <div class="d-flex gap-2 mt-4">
+        <a href="{{ path('app_management_opening_hours_index') }}"
+            class="btn btn-secondary">
+            <i class="bi bi-x-circle me-2"></i>
+            Annuler
+        </a>
+
+        {% if exception is defined and exception.id is not null %}
+            <form method="post"
+                action="{{ path('app_management_opening_hours_exception_delete', {id: exception.id}) }}"
+                onsubmit="return confirm('Voulez-vous vraiment supprimer cette exception ?')"
+                data-turbo="false"
+                data-controller="prevent-double-click"
+                data-action="submit->prevent-double-click#disable">
+
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ exception.id) }}">
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-2"></i>
+                    Supprimer l'exception
+                </button>
+            </form>
+        {% endif %}
+
+        <button type="submit"
+            form="exception-form"
+            class="btn btn-primary">
+            <i class="bi bi-floppy me-2"></i>
+            Enregistrer les modifications
+        </button>
+    </div>
+
+{% endblock %}

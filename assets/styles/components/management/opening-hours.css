@@ -1,0 +1,74 @@
+.opening-hours-table thead th {
+    background-color:  #93bcde;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.opening-hours-table tbody th {
+    width: 120px;
+    background-color:  #93bcde;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.opening-hours-table tbody td {
+    vertical-align: middle;
+    background-color:  #d5e0e8;
+    text-align: center;
+}
+
+
+.opening-hours-table .invalid-feedback {
+    display: block;
+    text-align: left;
+    font-size: 0.8rem;
+}
+
+.opening-hours-table .reason, .opening-hours-table .exception-type {
+    text-align: left;
+}
+
+
+.opening-hours-table input[type="checkbox"] {
+    border: 1px solid #0d6efd;
+}
+
+
+.opening-hours-table tbody tr.opening-hours-closed td {
+    background-color: #c7d1db;
+    color: #888;
+}
+
+.opening-hours-table tbody tr.opening-hours-closed input:disabled {
+    color: #888;
+    opacity: 1;
+}
+
+.opening-hours-error {
+    text-align: left;
+    white-space: pre-line;
+}
+
+
+.form-check-input.is-invalid:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+/* .highlighted-row > *:not(:first-child) {
+    background-color:#83b7e1 ! important;
+} */
+
+.highlighted-row > *:not(:first-child) {
+    background-color:  #cfdee8 !important;
+    border-top: 2px solid #93bcde;
+    border-bottom: 2px solid #93bcde;
+}
+
+.highlighted-row > *:nth-child(2) {
+    border-left: 2px solid #93bcde;
+}
+
+.highlighted-row > *:last-child {
+    border-right: 2px solid #93bcde;
+}

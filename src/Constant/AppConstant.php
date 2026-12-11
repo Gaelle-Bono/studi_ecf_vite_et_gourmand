@@ -29,6 +29,7 @@ class AppConstant
     //Order
 
     public const CLOSED = "L'entreprise est fermée ce jour";
+
     public const MAX_DELIVERY_DISTANCE_KM = 15;
     public const DELIVERY_BASE_PRICE = '5.00';
     public const DELIVERY_PRICE_PER_KM = '0.59';

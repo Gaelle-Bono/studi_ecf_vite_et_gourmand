@@ -5,8 +5,14 @@ namespace App\Entity;
 use App\Repository\OpeningHoursExceptionRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: OpeningHoursExceptionRepository::class)]
+#[UniqueEntity(
+    fields: ['date'],
+    message: 'Une exception existe déjà pour cette date. Si vous souhaitez modifier les informations, rendez-vous dans le tableau des horaires exceptionnels et cliquez sur « Modifier » à la ligne correspondante.'
+)]
 class OpeningHoursException
 {
     #[ORM\Id]
@@ -14,11 +20,12 @@ class OpeningHoursException
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, unique: true)]
+    #[Assert\NotNull(message: 'Veuillez renseigner une date')]
     private ?\DateTimeInterface $date = null;
 
     #[ORM\Column(type: 'boolean')]
-    private bool $isClosed = true;
+    private bool $isOpen = false;
 
     #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
     private ?\DateTimeInterface $morningStart = null;
@@ -33,6 +40,10 @@ class OpeningHoursException
     private ?\DateTimeInterface $eveningEnd = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(
+        max: 255,
+        maxMessage: 'Le motif ne peut pas dépasser {{ limit }} caractères'
+    )]
     private ?string $reason = null;
 
     public function getId(): ?int
@@ -45,21 +56,21 @@ class OpeningHoursException
         return $this->date;
     }
 
-    public function setDate(\DateTimeInterface $date): static
+    public function setDate(?\DateTimeInterface $date): static
     {
         $this->date = $date;
 
         return $this;
     }
 
-    public function isClosed(): bool
+    public function isOpen(): bool
     {
-        return $this->isClosed;
+        return $this->isOpen;
     }
 
-    public function setIsClosed(bool $isClosed): static
+    public function setIsOpen(bool $isOpen): static
     {
-        $this->isClosed = $isClosed;
+        $this->isOpen = $isOpen;
 
         return $this;
     }

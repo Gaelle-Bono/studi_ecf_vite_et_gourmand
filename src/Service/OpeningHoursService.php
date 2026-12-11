@@ -10,34 +10,41 @@ use App\Entity\OpeningHoursException;
 
 use App\Constant\AppConstant;
 
-
-
 class OpeningHoursService
 {
-    
-
     public function __construct(
         private OpeningHoursRepository $openingHoursRepository,
         private OpeningHoursExceptionRepository $exceptionRepository
-    ){}
-
+    ) {}
 
     public function getWeeklyOpeningHours(): array
     {
-        $openingHours = $this->openingHoursRepository->findBy(
-            [],
-            ['dayOfWeek' => 'ASC']
-        );
+        $openingHours = $this->openingHoursRepository->findAllOrderedByDayAsArray();
 
         $result = [];
 
         foreach ($openingHours as $openingHour) {
-            $ranges = $this->buildRanges($openingHour);
+
+            $ranges = [];
+
+            if ($openingHour['morningStart'] && $openingHour['morningEnd']) {
+                $ranges[] = [
+                    'start' => $openingHour['morningStart']->format('H:i'),
+                    'end' => $openingHour['morningEnd']->format('H:i'),
+                ];
+            }
+
+            if ($openingHour['eveningStart'] && $openingHour['eveningEnd']) {
+                $ranges[] = [
+                    'start' => $openingHour['eveningStart']->format('H:i'),
+                    'end' => $openingHour['eveningEnd']->format('H:i'),
+                ];
+            }
 
             $result[] = [
-                'day' => AppConstant::DAYS_OF_WEEK[$openingHour->getDayOfWeek()],
-                'isClosed' => $openingHour->isClosed(),
-                'hours' => $openingHour->isClosed()
+                'day' => AppConstant::DAYS_OF_WEEK[$openingHour['dayOfWeek']],
+                'isOpen' => $openingHour['isOpen'],
+                'hours' => !$openingHour['isOpen']
                     ? null
                     : $this->formatToText($ranges),
             ];
@@ -45,7 +52,6 @@ class OpeningHoursService
 
         return $result;
     }
-
 
     private function formatToText(array $ranges): string
     {
@@ -57,8 +63,6 @@ class OpeningHoursService
 
         return implode(' / ', $parts);
     }
-
-    
 
     public function isTimeAllowed(string $time, array $ranges): bool
     {
@@ -73,37 +77,35 @@ class OpeningHoursService
 
     public function getAvailabilityForDate(\DateTimeInterface $date): array
     {
-        $openDay = $this->resolveOpenDay($date);
-       
-        if (!$openDay || $openDay->isClosed()) {
+        $exception = $this->exceptionRepository->findOneByDate($date);
+
+        $reason = null;
+
+        if ($exception) {
+            $openDay = $exception;
+            $reason = $exception->getReason();
+        } else {
+            $dayOfWeek = (int) $date->format('N');
+
+            $openDay = $this->openingHoursRepository->findOneBy([
+                'dayOfWeek' => $dayOfWeek
+            ]);
+        }
+
+        if (!$openDay || !$openDay->isOpen()) {
             return [
-                'isClosed' => true,
-                'ranges' => []
+                'isOpen' => false,
+                'ranges' => [],
+                'reason' => $reason
             ];
         }
 
         return [
-            'isClosed' => false,
-            'ranges' => $this->buildRanges($openDay)
+            'isOpen' => true,
+            'ranges' => $this->buildRanges($openDay),
+            'reason' => $reason
         ];
-
     }
-
-    private function resolveOpenDay(\DateTimeInterface $date)
-    {
-        $exception = $this->exceptionRepository->findOneByDate($date);
-
-        if ($exception) {
-            return $exception;
-        }
-
-        $dayOfWeek = (int) $date->format('N');
-        return $this->openingHoursRepository->findOneBy([
-            'dayOfWeek' => $dayOfWeek
-        ]);
-
-    }
-
 
     private function buildRanges(OpeningHours|OpeningHoursException $openDay): array
     {
@@ -122,6 +124,7 @@ class OpeningHoursService
                 'end' => $openDay->getEveningEnd()->format('H:i'),
             ];
         }
+
         return $ranges;
     }
 
@@ -129,20 +132,20 @@ class OpeningHoursService
     {
         $availability = $this->getAvailabilityForDate($date);
 
-        if ($availability['isClosed']) {
+        if (!$availability['isOpen']) {
             return [
-                'isClosed' => true,
+                'isOpen' => false,
                 'message' => AppConstant::CLOSED,
-                'openingHoursText' => null
+                'openingHoursText' => null,
+                'reason' => $availability['reason']
             ];
         }
 
         return [
-            'isClosed' => false,
+            'isOpen' => true,
             'message' => null,
-            'openingHoursText' => $this->formatToText($availability['ranges'])
+            'openingHoursText' => $this->formatToText($availability['ranges']),
+            'reason' => $availability['reason']
         ];
     }
-
-    
 }

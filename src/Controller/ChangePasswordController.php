@@ -53,7 +53,7 @@ class ChangePasswordController extends AbstractController
 
                 $this->addFlash(
                     'success',
-                    'Votre mot de passe a été modifié avec succès'
+                    'Votre mot de passe a été enregistré avec succès'
                 );
 
                 return $this->redirectToRoute('app_user_profile');
